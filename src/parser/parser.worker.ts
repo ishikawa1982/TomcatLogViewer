@@ -59,7 +59,7 @@ async function parseFile(fileId: string, file: File): Promise<ParsedFile> {
 
   const startParsing = () => {
     if (!detected) return
-    if (detected.kind === 'app') appParser = new AppLogParser(detected.appFormat!)
+    if (detected.kind === 'app') appParser = new AppLogParser(detected.appFormat!, file.name)
     else accessParser = new AccessLogParser()
     for (const line of pending) feed(line)
     pending = []
