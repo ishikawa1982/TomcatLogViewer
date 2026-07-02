@@ -1,11 +1,11 @@
-import { useStore } from '../store'
+import { useStore, type View } from '../store'
 import { fmtBytes, fmtDateTime, fmtInt } from '../format'
 import { pickLogFiles } from '../upload'
 import { LEVEL_COLORS } from '../palette'
 
-const NAV_ITEMS = [
-  { label: 'ダッシュボード', active: true },
-  { label: 'ログ検索', soon: true },
+const NAV_ITEMS: { label: string; view?: View; soon?: boolean }[] = [
+  { label: 'ダッシュボード', view: 'dashboard' },
+  { label: 'ログ検索', view: 'search' },
   { label: 'リアルタイムログ', soon: true },
   { label: 'エラーログ', soon: true },
   { label: 'アクセスログ', soon: true },
@@ -14,6 +14,8 @@ const NAV_ITEMS = [
 ]
 
 export function Sidebar() {
+  const view = useStore((s) => s.view)
+  const setView = useStore((s) => s.setView)
   const files = useStore((s) => s.files)
   const uploading = useStore((s) => s.uploading)
   const fileFilter = useStore((s) => s.fileFilter)
@@ -31,9 +33,12 @@ export function Sidebar() {
         {NAV_ITEMS.map((item) => (
           <button
             key={item.label}
-            className={`nav-item ${item.active ? 'nav-item--active' : 'nav-item--disabled'}`}
-            disabled={!item.active}
+            className={`nav-item ${
+              item.view === view ? 'nav-item--active' : item.view ? '' : 'nav-item--disabled'
+            }`}
+            disabled={!item.view}
             title={item.soon ? '今後のバージョンで対応予定です' : undefined}
+            onClick={() => item.view && setView(item.view)}
           >
             {item.label}
             {item.soon && <span className="nav-item__soon">予定</span>}

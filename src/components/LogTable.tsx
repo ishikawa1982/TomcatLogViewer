@@ -4,7 +4,13 @@ import type { LogEntry } from '../types'
 import { fmtDateTime, fmtInt } from '../format'
 import { LevelBadge } from './LevelBadge'
 
-export function LogTable({ entries }: { entries: LogEntry[] }) {
+interface Props {
+  entries: LogEntry[]
+  /** 一覧特化画面で詳細未表示のとき全幅にする */
+  full?: boolean
+}
+
+export function LogTable({ entries, full = false }: Props) {
   const page = useStore((s) => s.page)
   const pageSize = useStore((s) => s.pageSize)
   const setPage = useStore((s) => s.setPage)
@@ -19,7 +25,7 @@ export function LogTable({ entries }: { entries: LogEntry[] }) {
   const rows = sorted.slice((clampedPage - 1) * pageSize, clampedPage * pageSize)
 
   return (
-    <div className="card dash--table">
+    <div className={`card ${full ? 'dash--table-full' : 'dash--table'}`}>
       <h2 className="card__title">ログ一覧({fmtInt(entries.length)} 件)</h2>
       <div className="table-scroll">
         <table className="log-table">

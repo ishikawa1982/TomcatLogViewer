@@ -289,6 +289,8 @@ button {
 .dash > .dash--donut { grid-column: span 3; }
 .dash > .dash--trend { grid-column: span 4; }
 .dash > .dash--table { grid-column: span 8; }
+.dash > .dash--table-full { grid-column: span 12; }
+.dash--table-full .msg { max-width: 640px; }
 .dash > .dash--detail { grid-column: span 4; }
 .dash > .dash--third { grid-column: span 4; }
 

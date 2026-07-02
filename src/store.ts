@@ -10,6 +10,9 @@ import type {
 /** 期間フィルター: 'all' または「データ末尾から遡る時間数」 */
 export type PeriodFilter = 'all' | 1 | 3 | 6 | 12 | 24
 
+/** 表示画面: ダッシュボード / 一覧特化のログ検索 */
+export type View = 'dashboard' | 'search'
+
 export interface UploadingFile {
   id: string
   name: string
@@ -18,6 +21,7 @@ export interface UploadingFile {
 }
 
 interface AppState {
+  view: View
   files: ParsedFile[]
   uploading: UploadingFile[]
   /** フィルター: 対象アプリログファイル('all' = 全アプリログ) */
@@ -30,6 +34,7 @@ interface AppState {
   pageSize: 10 | 50 | 100
   page: number
 
+  setView: (v: View) => void
   addFiles: (files: File[]) => void
   removeFile: (id: string) => void
   setFileFilter: (v: string | 'all') => void
@@ -88,6 +93,7 @@ export const useStore = create<AppState>((set, get) => {
   }
 
   return {
+    view: 'dashboard',
     files: [],
     uploading: [],
     fileFilter: 'all',
@@ -97,6 +103,8 @@ export const useStore = create<AppState>((set, get) => {
     selectedEntry: null,
     pageSize: 10,
     page: 1,
+
+    setView: (v) => set({ view: v }),
 
     addFiles: (files) => {
       const w = getWorker(handleWorkerMessage)
